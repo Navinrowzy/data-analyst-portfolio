@@ -1,0 +1,275 @@
+/* =========================================
+   1. VIBRANT MICROSOFT & DATA PALETTE
+   ========================================= */
+:root {
+  /* Microsoft Core Colors */
+  --ms-blue: #0078d4;
+  --ms-azure: #00bcf2;
+  --ms-dark: #201f1e;
+  --ms-light: #f3f2f1;
+  --ms-border: #edebe9;
+  
+  /* Data Tools Palette */
+  --pbi-yellow: #f2c811;
+  --excel-green: #21a366;
+  --sql-orange: #f34f1c;
+  --python-blue: #3776ab;
+  
+  /* Gradient & Glow Effects */
+  --bg-mesh: radial-gradient(at 0% 0%, rgba(0, 120, 212, 0.12) 0px, transparent 50%),
+             radial-gradient(at 100% 0%, rgba(242, 200, 17, 0.08) 0px, transparent 50%),
+             radial-gradient(at 100% 100%, rgba(33, 163, 102, 0.08) 0px, transparent 50%),
+             radial-gradient(at 0% 100%, rgba(243, 79, 28, 0.08) 0px, transparent 50%);
+  
+  --fluent-transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* =========================================
+   2. CORE RESET & TYPOGRAPHY
+   ========================================= */
+html {
+  scroll-behavior: smooth;
+  /* Accounts for the fixed header height */
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--ms-dark);
+  background-color: #fdfdfd;
+  background-image: var(--bg-mesh);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .fw-black {
+  font-weight: 900 !important;
+}
+
+.ls-widest { letter-spacing: 0.25em; }
+.ls-tighter { letter-spacing: -0.04em; }
+
+/* Gradient Text Effect for Headers */
+.text-gradient {
+  background: linear-gradient(135deg, var(--ms-blue) 0%, var(--sql-orange) 50%, var(--pbi-yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+
+/* Fix for Hero Transition Error */
+.hero-float-card {
+  /* Disable CSS transition so Framer Motion can handle the floating smoothly */
+  transition: border-color 0.3s ease, background 0.3s ease !important;
+  pointer-events: auto;
+}
+
+.hero-float-card:hover {
+  /* Keep the lift effect but ensure it doesn't fight the float */
+  transform: translateY(-5px) scale(1.05) !important;
+  z-index: 100 !important;
+}
+
+/* Ensure all cards in a row have the same height */
+.equal-height-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.equal-height-container > [class*='col-'] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Update the fluent-card to take full height of its parent column */
+.fluent-card {
+  flex: 1 0 auto; /* This makes the card fill the column height */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Optional: Set a specific max-height for sections if you want them smaller */
+.compact-section-card {
+    min-height: 200px;
+    max-height: 350px;
+}
+
+
+
+/* =========================================
+   3. ANIMATIONS & CARD PHYSICS
+   ========================================= */
+
+/* Hero Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+
+
+/* Rainbow border accent on hover */
+.fluent-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--ms-blue), var(--pbi-yellow), var(--excel-green));
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.fluent-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  background: #ffffff;
+  border-color: var(--ms-blue);
+  box-shadow: 0 30px 60px rgba(0, 120, 212, 0.15);
+  z-index: 10;
+}
+
+.fluent-card:hover::before {
+  opacity: 1;
+}
+
+/* =========================================
+   4. DATA BADGES (COLORFUL)
+   ========================================= */
+.badge-data {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  margin-bottom: 5px;
+}
+
+.badge-pbi { background: rgba(242, 200, 17, 0.15); color: #8a6d00; border-color: var(--pbi-yellow); }
+.badge-sql { background: rgba(243, 79, 28, 0.12); color: var(--sql-orange); border-color: var(--sql-orange); }
+.badge-excel { background: rgba(33, 163, 102, 0.12); color: var(--excel-green); border-color: var(--excel-green); }
+.badge-azure { background: rgba(0, 188, 242, 0.1); color: var(--ms-blue); border-color: var(--ms-azure); }
+
+/* =========================================
+   5. FULL RESPONSIVE SYSTEM
+   ========================================= */
+
+/* --- MOBILE (Phones < 576px) --- */
+@media (max-width: 575.98px) {
+  section { padding: 3rem 1.5rem; }
+  .display-1 { font-size: 3rem; line-height: 1.1; }
+  .display-4 { font-size: 1.8rem; }
+  .fluent-card { padding: 1.5rem; }
+  .navbar-brand { font-size: 0.8rem; }
+  .d-none-mobile { display: none !important; }
+}
+
+/* --- TABLETS (Vertical 576px - 767px) --- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  section { padding: 4rem 2rem; }
+  .display-1 { font-size: 4rem; }
+  .display-4 { font-size: 2.2rem; }
+  .container { max-width: 540px; }
+}
+
+/* --- MINI-LAPTOPS / IPADS (768px - 991px) --- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  section { padding: 5rem 3rem; }
+  .display-1 { font-size: 5rem; }
+  .container { max-width: 720px; }
+  /* Experience timeline adjustment */
+  .timeline-line { left: 5% !important; }
+}
+
+/* --- LAPTOPS (992px - 1399px) --- */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  section { padding: 6rem 4rem; }
+  .display-1 { font-size: 6rem; }
+  .container { max-width: 960px; }
+}
+
+/* --- DESKTOPS (Ultrawide > 1400px) --- */
+@media (min-width: 1400px) {
+  section { padding: 8rem 0; }
+  .display-1 { font-size: 7.5rem; }
+  .container { max-width: 1320px; }
+}
+
+/* =========================================
+   6. UI COMPONENTS (FORMS & BUTTONS)
+   ========================================= */
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0, 120, 212, 0.1);
+  z-index: 1050;
+  transition: all 0.3s ease;
+}
+
+.btn-ms-main {
+  background: linear-gradient(135deg, var(--ms-blue) 0%, var(--ms-azure) 100%);
+  color: white;
+  padding: 14px 35px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  transition: var(--fluent-transition);
+  box-shadow: 0 4px 15px rgba(0, 120, 212, 0.3);
+}
+
+.btn-ms-main:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(0, 120, 212, 0.5);
+  color: white;
+}
+
+.fluent-input {
+  border: none;
+  border-bottom: 2px solid var(--ms-border);
+  padding: 1rem 0.5rem;
+  width: 100%;
+  transition: var(--fluent-transition);
+  background: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+  color: var(--ms-dark);
+}
+
+.fluent-input:focus {
+  outline: none;
+  border-bottom-color: var(--ms-blue);
+  background: white;
+  transform: translateY(-2px);
+}
+
+/* Background grid patterns */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--ms-border) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+/* Progress Bars */
+.progress {
+  background-color: rgba(0,0,0,0.05);
+  border-radius: 50px;
+  overflow: visible;
+}
+
+.progress-bar {
+  border-radius: 50px;
+  transition: width 1.5s ease-in-out;
+}
